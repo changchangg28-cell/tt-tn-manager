@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Next.js build & static export outputs
+.next/
+out/
+
+# Local env files
+.env
+.env.*
+
+# Real server DB credentials (keep only config.example.php)
+public/api/config.php
+
+# OS & logs
+.DS_Store
+*.log

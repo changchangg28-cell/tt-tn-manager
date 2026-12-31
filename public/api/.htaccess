@@ -1,0 +1,27 @@
+# Deny direct access to config, SQL, JSON, and internal directories
+Options -Indexes
+
+<FilesMatch "^(config\.php|config\.example\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(sql|json|log|bak|env|ini)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-cache, no-store, must-revalidate"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
